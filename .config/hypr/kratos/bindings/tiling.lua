@@ -1,5 +1,7 @@
 --* Misc
 
+-- note: these are not enabled...
+
 --** Close windows
 
 hl.bind("SUPER + W", hl.dsp.window.close(), { description = "Close window" })
@@ -25,13 +27,13 @@ hl.bind("SUPER + DOWN", hl.dsp.focus({ direction = "down" }), { description = "M
 --* Workspaces
 
 --** Workspaces + [1-9; 0]
--- for i = 1, 10 do
---     local key = i % 10 -- 10 maps to key 0
---     hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = i }),
---         { description = "Switch to workspace " .. i })
---     hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }),
---         { description = "Move window to workspace " .. i })
--- end
+for i = 1, 10 do
+    local key = i % 10 -- 10 maps to key 0
+    hl.bind("SUPER + " .. key, hl.dsp.focus({ workspace = i }),
+        { description = "Switch to workspace " .. i })
+    hl.bind("SUPER + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }),
+        { description = "Move window to workspace " .. i })
+end
 
 --** Control scratchpad
 -- bindd = SUPER, S, Toggle scratchpad, togglespecialworkspace, scratchpad
