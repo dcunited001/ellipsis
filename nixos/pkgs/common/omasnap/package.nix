@@ -1,16 +1,16 @@
 {
-  copyDesktopItems,
   cmake,
+  copyDesktopItems,
   fetchFromGitHub,
   installShellFiles,
+  kdePackages,
   lib,
+  libdeflate,
   pkg-config,
   qt6Packages,
   stdenv,
-  kdePackages,
   wayland-protocols,
   wayland-scanner,
-  libdeflate,
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "omasnap";

@@ -108,6 +108,9 @@ whydep:
 omaprofile:
 	nix profile upgrade --all
 	nix profile add '.#hyprdc'
+	nix profile add 'nixpkgs#nh'
+	nix profile add 'nixpkgs#nixd'
+	nix profile add 'nixpkgs#devenv'
 
 #-----------------------
 # compare systems
