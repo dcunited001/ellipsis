@@ -26,6 +26,9 @@ hl.window_rule({ match = { class = "(wev)", }, stay_focused = 1, float = 1, size
 
 -- make it look wierd
 
+--* Omarchy Apps
+hl.window_rule({ match = { class = "(folio)" }, size = "960 960", float = 1 })
+
 --* Hardware
 
 --** Peripherals

@@ -691,7 +691,7 @@ modes and testing is tedious."
           doom-symbol-font (font-spec :family "Noto Sans" :weight 'normal)
           doom-unicode-font (font-spec :family "Noto Sans" :weight 'normal)
           doom-variable-pitch-font (font-spec :family "Noto Sans" :weight 'normal)))
- (t (dc/set-font-omarchy)))
+ (t (dc/set-font-omarchy "FiraCode Nerd Font")))
 
 ;; (math ⊕ ⊗) (kana あいうえお) (kanji 一分亜音) (emoji 🇦 ♍ 🌐 💫)
 ;;

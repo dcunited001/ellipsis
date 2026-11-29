@@ -8,6 +8,9 @@
 dofile((os.getenv("OMARCHY_PATH") or "/usr/share/omarchy") .. "/default/hypr/bootstrap.lua")
 
 -- omarchy_default_bindings = false, omarchy_preinstalled_bindings = false
+-- Your own gestures replace Omarchy's defaults.
+omarchy_default_gestures = false
+
 require("default.hypr.omarchy")
 
 --* config
@@ -25,6 +28,7 @@ require("hypr.common.bindings.reset")
 require("hypr.common.bindings.applications")
 require("hypr.common.bindings.tiling")
 require("hypr.common.bindings.utilities")
+require("hypr.kratos.g502")
 
 --** per-host
 require("hypr." .. dc.host .. ".monitors")
