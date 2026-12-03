@@ -17,8 +17,8 @@ let
         # rev = "sha256-h4r+2zaJHBrJTuwC3EWDkrzg24du/rOSfn7WNL/YB0E=";
         # sha256 = "sha256-h4r+2zaJHBrJTuwC3EWDkrzg24du/rOSfn7WNL/YB0E=";
         owner = "cachix";
-        rev = "24b01d405221915ee870d6dd9f560111e21bebec";
-        sha256 = "sha256-1235SNfhyC9Y56wOMUQqSA14dO64Gu11yB1k4j6xLH4=";
+        rev = "2eee4b99f5148ab35552f7c1fd5008d2b1164bc7";
+        sha256 = "sha256-Jwti+p2AiHlQ4KetC3Yo+AN+ZUKsYIeiG+oRx1SiT3w=";
       };
 
       cargoHash = null;
@@ -28,17 +28,21 @@ let
 
       nativeBuildInputs = (prev.nativeBuildInputs or [ ]) ++ [
         pkgs.pkg-config
+        # pkgs.openssl
       ];
 
       buildInputs = (prev.buildInputs or [ ]) ++ [
         pkgs.openssl
         pkgs.yyjson
+        pkgs.php.unwrapped.dev
+        pkgs.rustPlatform.bindgenHook
       ];
 
       env = {
         # Get openssl-sys to use pkg-config
         OPENSSL_NO_VENDOR = 1;
         RUSTFLAGS = "-l yyjson";
+        # AWS_LC_SYS_USE_SYSTEM = "";
       };
 
       postPatch = ''

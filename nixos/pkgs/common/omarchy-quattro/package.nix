@@ -16,22 +16,17 @@ let
   # ttfx = inputs.ttfx.inputs.packages.${pkgs.stdenv.hostPlatform.system}.ttfx;
 in
 
-# simple Qt-based apps
-# TODO: hype https://github.com/omacom/hype/blob/master/CMakeLists.txt
-# TODO: signed https://github.com/omacom/signed/blob/main/CMakeLists.txt
-# TODO: monologue https://github.com/omacom/monologue/blob/master/CMakeLists.txt
-# TODO: elsewhen https://github.com/omacom/Elsewhen (installed as arch package)
 # this is probably a terrible idea. also, nothing in ./share/omarchy shows up
 # in the user's profile when added to users.users.dc.packages...
 #
 # test with `nix shell .#omarchy-quattro` or with nix build
+
+# simple Qt-based apps
+# TODO: hype https://github.com/omacom/hype/blob/master/CMakeLists.txt
 stdenv.mkDerivation rec {
   pname = "omarchy-quattro";
   name = "omarchy-quattro-${version}";
-  # commit = "7eca64e2683d2a4d4620f36164f001693ae6a5b7";
   version = "4.5.0"; # increment revision number when package changes
-
-  # version = "4.0.0";
 
   src = fetchFromGitHub {
     owner = "basecamp";
@@ -74,13 +69,17 @@ stdenv.mkDerivation rec {
       --replace-fail "    announce " "    # announce "
 
     install -d "$out/share/omarchy"
-    cp -r "applications" "$out/share/omarchy" 
-    cp -r "bin" "$out/share/omarchy" 
+    cp -r "applications" "$out/share/omarchy"
+    cp -r "bin" "$out/share/omarchy"
     cp -r "config" "$out/share/omarchy" 
     cp -r "default" "$out/share/omarchy" 
     cp -r "install" "$out/share/omarchy" 
     cp -r "shell" "$out/share/omarchy" 
-    cp -r "themes" "$out/share/omarchy" 
+    cp -r "themes" "$out/share/omarchy"
+
+    # i don't need these. the second is only used in omarchy package updates
+    rm "$out/share/omarchy/bin/omarchy-sudo-passwordless"
+    rm "$out/share/omarchy/bin/omarchy-sudo-keepalive"
     install -t "$out/share/omarchy" "icon.txt" 
     install -t "$out/share/omarchy" "icon.png" 
     install -t "$out/share/omarchy" "logo.txt" 

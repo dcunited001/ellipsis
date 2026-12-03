@@ -1,5 +1,6 @@
 {
   "bar": {
+    "background": "opaque",
     "layout": {
       "center": [
         {
@@ -9,11 +10,12 @@
           "verticalFormat": "HH\n—\nmm"
         }
       ],
-	"centerBegin": [
+      "centerBegin": [
         {
           "id": "omarchy.indicators"
-        }],
-        "centerEnd": [
+        }
+      ],
+      "centerEnd": [
         {
           "cities": [
             {
@@ -40,9 +42,9 @@
           "id": "omarchy.elsewhen"
         },
         {
-          "id": "omarchy.clock",
           "format": "dddd h:mm AP",
           "formatAlt": "d MMMM 'W'ww yyyy",
+          "id": "omarchy.clock",
           "verticalFormat": "HH\n—\nmm"
         },
         {
@@ -81,13 +83,13 @@
           "id": "omarchy.network"
         },
         {
+          "exitNodeSwitcher": false,
           "id": "banan.bananet",
           "publicIp": false,
-          "useSudo": false,
-          "showVirtual": false,
           "showLoopback": true,
-          "exitNodeSwitcher": false,
-          "showPrivilegeSetup": false
+          "showPrivilegeSetup": false,
+          "showVirtual": false,
+          "useSudo": false
         },
         {
           "id": "omarchy.audio"
@@ -100,16 +102,15 @@
         }
       ]
     },
-    "position": "top",
-    "transparent": false
+    "position": "top"
   },
+  "disabledPlugins": [
+    "omarchy.clipboard"
+  ],
   "idle": {
     "lock": 300,
     "screensaver": 150
   },
   "plugins": [],
-  "version": 1,
-  "disabledPlugins": [
-    "omarchy.clipboard"
-  ]
+  "version": 1
 }

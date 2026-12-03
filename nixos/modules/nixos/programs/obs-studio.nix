@@ -27,7 +27,7 @@
   # > -A nixos-fw -i wlp4s0 -p udp -m udp --dport 5960:5965 -j nixos-fw-accept
 
   programs.obs-distroav = {
-    enable = true;
+    enable = false;
     discovery = {
       enable = true;
       interface = "wlp4s0";
