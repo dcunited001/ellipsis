@@ -400,7 +400,7 @@
     age
     age-plugin-openpgp-card
     age-plugin-yubikey
-    age-plugin-tpm
+    # age-plugin-tpm
 
     # ssh-tpm-agent
 
