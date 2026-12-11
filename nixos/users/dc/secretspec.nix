@@ -1,14 +1,19 @@
 {
+  lib,
   config,
   pkgs,
-  lib,
   ...
 }:
+let
+  secretspec22 = (
+    pkgs.callPackage (lib.custom.relativeToRoot "pkgs/common/secretspec22/package.nix") { }
+  );
+in
 {
   users.users.dc.packages = [
     pkgs.sops
     pkgs.devenv
-    pkgs.secretspec
+    secretspec22
 
     pkgs.age
     pkgs.age-plugin-openpgp-card
