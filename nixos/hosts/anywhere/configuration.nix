@@ -5,9 +5,13 @@
   ...
 }:
 {
+  imports = [
+    (lib.custom.relativeToRoot "modules/nixos/services/openssh.nix")
+  ];
+  
   # via drduh/YubiKey-Guide, the first nixos system I built
   isoImage = {
-    isoName = "nixos-anywhere.iso";
+    fileName = "nixos-anywhere.iso";
     # As of writing, zstd-based iso is 1542M, takes ~2mins to
     # compress. If you prefer a smaller image and are happy to
     # wait, delete the line below, it will default to a
@@ -37,6 +41,8 @@
         user = "nixos";
       };
     };
+
+    openssh.settings.permitRootLogin = lib.mkForce "yes";
   };
 
   programs = {
@@ -64,6 +70,10 @@
       ];
     };
     root.initialHashedPassword = "";
+    root.openssh.authorizedKeys.keys = [
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOgQVDli1owQsEXoQ/94sp8Dm87S4mONeBf5DArT/V+i"
+      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIG1KSX/0Kcoc70rGum3bLz9jXtscpOaV1KNarQ24jPR+"
+    ];
   };
   nix.settings = {
     allowed-users = [ "nixos" ];
