@@ -79,7 +79,8 @@
   (list jq yq jc sqlite))
 
 (define-public %dc-profile-pkgs-fs
-  (list lvm2 cryptsetup dosfstools ntfs-3g exfat-utils fuse-exfat f3 acl))
+  (list lvm2 cryptsetup dosfstools ntfs-3g exfat-utils fuse-exfat f3 acl
+        cdrtools))
 
 (define-public %dc-profile-pkgs-hardware
   (list hwinfo rng-tools hw-probe dmidecode fiano du-dust))

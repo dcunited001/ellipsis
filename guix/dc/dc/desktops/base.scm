@@ -281,6 +281,7 @@
    lvm2
    cryptsetup
    ntfs-3g
+   cdrtools
    exfat-utils
    fuse-exfat
    acl

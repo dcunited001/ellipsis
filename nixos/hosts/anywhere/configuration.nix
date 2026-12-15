@@ -108,6 +108,7 @@
     tmux
     htop
 
+    cdrtools
     btrfs-progs
     btrfs-list
 
