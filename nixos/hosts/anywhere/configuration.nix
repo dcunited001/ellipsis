@@ -135,7 +135,7 @@
     pass
     age
     age-plugin-yubikey
-    age-plugin-tpm
+    # age-plugin-tpm
     agenix-cli
     sops
     p7zip
@@ -196,5 +196,5 @@
   # ln -sf ${dicewareWebApp}/share/applications/${dicewareWebApp.name} ${desktopDir}
   # ln -sfT ${self} ${documentsDir}/YubiKey-Guide
 
-  system.stateVersion = "25.05";
+  system.stateVersion = "25.11";
 }
