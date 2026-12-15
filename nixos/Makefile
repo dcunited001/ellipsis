@@ -74,12 +74,22 @@ liverepl:
 
 #-----------------------
 # build iso
+NIXOS_BUILDER=me@myhost
 NIXOS_ISO=anywhere
 NIXOS_ISO_SYSTEM=x86_64-linux
 
 .PHONY: buildiso
 buildiso:
 	nix build .#nixosConfigurations.$(NIXOS_ISO).config.system.build.isoImage
+
+NIXOS_SD=anywhere-rasp4b
+NIXOS_SD_SYSTEM=aarch64-linux
+.PHONY: buildsd buildsd-remote
+buildsd:
+	nix build .#nixosConfigurations.$(NIXOS_SD).config.system.build.sdImage
+buildsd-remote:
+	nix build --builders "ssh://$(NIXOS_BUILDER) $(NIXOS_SD_SYSTEM)" \
+	.#nixosConfigurations.$(NIXOS_SD).config.system.build.sdImage
 
 #-----------------------
 # fetch iso

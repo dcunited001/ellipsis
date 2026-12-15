@@ -69,6 +69,7 @@
         ];
       };
 
+      # make buildiso
       nixosConfigurations.anywhere = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs outputs lib; };
@@ -80,6 +81,16 @@
         ];
       };
 
+      # make NIXOS_ISO=anywhere-rasp4b buildsd # seeded via LLM
+      nixosConfigurations.anywhere-rasp4b = nixpkgs.lib.nixosSystem {
+        system = "aarch64-linux";
+        specialArgs = { inherit inputs outputs lib; };
+        modules = [
+          nixos-hardware.nixosModules.raspberry-pi-4
+          ./hosts/anywhere-rasp4b/configuration.nix
+        ];
+      };
+      
       # genAttrs :: [ String ] -> (String -> Any) -> AttrSet
       # genAttrs(systems) :: (String -> Any) -> AttrSet
       # genAttrs(systems) eats [systemStrings], returns (String -> Any) -> AttrSet
