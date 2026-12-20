@@ -977,11 +977,14 @@ large search domains, it's almost always a failure."
   (set-popup-rules!
     '(("^\\*Embark Collect:" :side bottom :vslot -5 :slot -5 :width 80 :select t :quit t))))
 
-;;; Markdown
+;;; Text
+(require 'dc-wrapping)
 
+;; reset for doom/markdown, for hard-wraps by default
 (remove-hook 'text-mode-hook #'visual-line-mode)
 (add-hook 'text-mode-hook #'auto-fill-mode)
 
+;;; Markdown
 (use-package! markdown-mode
   :hook (markdown-mode-hook . visual-line-mode)
   :config (add-to-list 'auto-mode-alist '("\\.mdx\\'" . markdown-mode)))
