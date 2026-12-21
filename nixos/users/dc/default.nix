@@ -136,6 +136,8 @@ in
       tmux
       screen
       devenv
+      just
+      just-lsp
 
       # DEV: C++
       gnumake

@@ -8,11 +8,17 @@
 # Phew! it wasn't this. (just needed `fc-cache -rv` for gtk, since glib updated)
 # https://github.com/NixOS/nixpkgs/issues/267101
 
+# TODO: guix-daemon needs to run rootless (req. changing ownership of /gnu/store to)
+#
+# https://guix.gnu.org/manual/devel/en/guix.html#unprivileged_002ddaemon_002dmigration
+
 let
   cfg = config.services.guix2;
 
   # package = cfg.package.override { inherit (cfg) stateDir storeDir; };
 
+  # Use a guix installed via FHS method (problems when upgrading system and
+  # when upgrading with guix-pull IIRC)
   rootGuix = "/var/guix/profiles/per-user/root/current-guix/bin/guix";
   rootGuixDaemon = "/var/guix/profiles/per-user/root/current-guix/bin/guix-daemon";
 
@@ -223,15 +229,23 @@ in
         # Guix uses Avahi (through guile-avahi) both for the auto-discovering and
         # advertising substitute servers in the local network.
         services.avahi.enable = lib.mkDefault true;
-        services.avahi.publish.enable = lib.mkDefault true;
-        services.avahi.publish.userServices = lib.mkDefault true;
+        services.avahi.settings.publish = {
+          disable-publishing = lib.mkDefault false;
+          disable-user-service-publishing = lib.mkDefault false;
+          publish-addresses = lib.mkDefault true;
+        };
 
         # It's similar to Nix daemon so there's no question whether or not this
         # should be sandboxed.
         systemd.services.guix-daemon = {
           environment = serviceEnv // config.networking.proxy.envVars;
-          script = ''
-            exec ${rootGuixDaemon} \
+          serviceConfig = {
+            OOMPolicy = "continue";
+            RemainAfterExit = "yes";
+            Restart = "always";
+            TasksMax = 8192;
+            ExecStart = ''
+              ${rootGuixDaemon} \
               --build-users-group=${cfg.group} \
               ${
                 lib.optionalString (
@@ -239,12 +253,7 @@ in
                 ) "--substitute-urls='${lib.concatStringsSep " " cfg.substituters.urls}'"
               } \
               ${lib.escapeShellArgs cfg.extraArgs}
-          '';
-          serviceConfig = {
-            OOMPolicy = "continue";
-            RemainAfterExit = "yes";
-            Restart = "always";
-            TasksMax = 8192;
+            '';
           };
           unitConfig.RequiresMountsFor = [
             cfg.storeDir
@@ -339,15 +348,16 @@ in
                 ${rootGuix} archive --generate-key;
               }
           '';
-          script = ''
-            exec ${rootGuix} publish \
-              --user=${cfg.publish.user} --port=${toString cfg.publish.port} \
-              ${lib.escapeShellArgs cfg.publish.extraArgs}
-          '';
 
           serviceConfig = {
             Restart = "always";
             RestartSec = 10;
+
+            ExecStart = ''
+              ${rootGuix} publish \
+                  --user=${cfg.publish.user} --port=${toString cfg.publish.port} \
+                  ${lib.escapeShellArgs cfg.publish.extraArgs}
+            '';
 
             ProtectClock = true;
             ProtectHostname = true;
@@ -395,11 +405,11 @@ in
         systemd.services.guix-gc = {
           description = "Guix garbage collection";
           startAt = cfg.gc.dates;
-          script = ''
-            exec ${rootGuix} gc ${lib.escapeShellArgs cfg.gc.extraArgs}
-          '';
           serviceConfig = {
             Type = "oneshot";
+
+            ExecStart = "${rootGuix} gc ${lib.escapeShellArgs cfg.gc.extraArgs}";
+
             PrivateDevices = true;
             PrivateNetwork = true;
             ProtectControlGroups = true;

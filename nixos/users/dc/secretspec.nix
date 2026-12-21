@@ -13,7 +13,7 @@ in
   users.users.dc.packages = [
     pkgs.sops
     pkgs.devenv
-    secretspec22
+    pkgs.secretspec
 
     pkgs.age
     pkgs.age-plugin-openpgp-card
