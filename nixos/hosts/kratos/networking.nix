@@ -6,22 +6,25 @@
 }:
 {
   services.avahi = {
-    allowInterfaces = [
-      "enp4s0"
-      "wlp4s0" # todo: remove
-    ];
-    denyInterfaces = [
-      "enp5s0"
-      "ztugatqaer"
-    ];
-    ipv4 = true;
     nssmdns4 = true;
-    ipv6 = false;
     nssmdns6 = false;
-    publish = {
-      enable = true;
+    publish.enable = true;
+    settiings.publish = {
       workstation = false;
       addresses = false;
+    };
+    settings.server = {
+      allow-point-to-point = false;
+      use-ipv4 = true;
+      use-ipv6 = false;
+      allowInterfaces = [
+        "enp4s0"
+        "wlp4s0" # todo: remove
+      ];
+      denyInterfaces = [
+        "enp5s0"
+        "ztugatqaer"
+      ];
     };
     wideArea = false;
     allowPointToPoint = false;

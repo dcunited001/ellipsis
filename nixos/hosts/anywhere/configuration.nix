@@ -4,21 +4,23 @@
   config,
   ...
 }:
+let
+  enableNetworking = true;
+in
 {
   imports = [
     (lib.custom.relativeToRoot "modules/nixos/services/openssh.nix")
   ];
-  
+
   # via drduh/YubiKey-Guide, the first nixos system I built
   isoImage = {
-    fileName = "nixos-anywhere.iso";
-    # As of writing, zstd-based iso is 1542M, takes ~2mins to
-    # compress. If you prefer a smaller image and are happy to
-    # wait, delete the line below, it will default to a
-    # slower-but-smaller xz (1375M in 8mins as of writing).
     squashfsCompression = "zstd";
     makeEfiBootable = true; # EFI booting
     makeUsbBootable = true; # USB booting
+  };
+
+  image = {
+    fileName = "nixos-anywhere.iso";
   };
 
   swapDevices = [ ];
@@ -31,6 +33,9 @@
   };
 
   services = {
+
+    ntp.enable = (lib.mkIf enableNetworking) true;
+
     pcscd.enable = true;
     udev.packages = [ pkgs.yubikey-personalization ];
     # Automatically log in at the virtual consoles.
@@ -42,7 +47,7 @@
       };
     };
 
-    openssh.settings.permitRootLogin = lib.mkForce "yes";
+    openssh.settings.PermitRootLogin = lib.mkForce "yes";
   };
 
   programs = {
@@ -66,7 +71,6 @@
       initialHashedPassword = "";
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAb9WIuASHRVkpqpF5tT5AZoOw5lqlY/ycx1UqsWQH7W openpgp:0xBECF991C"
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAb9WIuASHRVkpqpF5tT5AZoOw5lqlY/ycx1UqsWQH7W cardno:19_294_239"
       ];
     };
     root.initialHashedPassword = "";
@@ -94,8 +98,17 @@
     # Tools for backing up keys
     paperkey
     pgpdump
+
+    # disk
     parted
     cryptsetup
+    cdrtools
+    btrfs-progs
+    btrfs-list
+
+    # hardware
+    nixos-facter
+    pciutils
 
     # Yubico's official tools
     yubikey-manager
@@ -117,10 +130,6 @@
     pcsc-tools
     tmux
     htop
-
-    cdrtools
-    btrfs-progs
-    btrfs-list
 
     # extra CLI packages
     tree
@@ -169,7 +178,7 @@
   # };
 
   # this gives you nmcli and nmtui
-  networking.networkmanager.enable = true;
+  networking.networkmanager.enable = (lib.mkIf enableNetworking) true;
 
   # Unset history so it's never stored Set GNUPGHOME to an
   # ephemeral location and configure GPG with the guide
@@ -206,5 +215,5 @@
   # ln -sf ${dicewareWebApp}/share/applications/${dicewareWebApp.name} ${desktopDir}
   # ln -sfT ${self} ${documentsDir}/YubiKey-Guide
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "27.05";
 }

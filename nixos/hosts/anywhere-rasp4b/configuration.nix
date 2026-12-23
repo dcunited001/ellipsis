@@ -1,4 +1,9 @@
-{ modulesPath, pkgs, lib, ... }:
+{
+  modulesPath,
+  pkgs,
+  lib,
+  ...
+}:
 {
   # image spec seeded via LLM...
   imports = [
@@ -16,6 +21,8 @@
     supportedFilesystems = {
       zfs = lib.mkForce false;
     };
+
+    initrd.allowMissingModules = true;
   };
 
   sdImage.compressImage = false;
@@ -46,6 +53,17 @@
     tmux
     screen
     fd
+
+    # disk
+    parted
+    cryptsetup
+    cdrtools
+    btrfs-progs
+    btrfs-list
+
+    # hardware
+    nixos-facter
+    pciutils
   ];
 
   nix.gc = {
@@ -89,5 +107,5 @@
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
     ];
   };
-  system.stateVersion = "26.05";
+  system.stateVersion = "27.05";
 }
