@@ -2559,9 +2559,39 @@ selection.)"
 
 ;;;;; Nix
 
+(use-package! nix-ts-mode
+  :defer t)
+
 ;; use these servers on-demand
 (after! lsp-mode
   (setq lsp-disabled-clients (append lsp-disabled-clients '(nix-nil rnix-lsp))))
+
+(defun dc/is-direnv-project ()
+  (when-let* ((start (or (and (fboundp 'lsp-workspace-root) (lsp-workspace-root))
+                         default-directory))
+              (root (locate-dominating-file start "devenv.nix")))
+    `("devenv" "lsp")))
+
+(after! lsp-mode
+  (lsp-register-client
+   (make-lsp-client :new-connection (lsp-stdio-connection '("devenv" "lsp"))
+                    :major-modes '(nix-mode nix-ts-mode)
+                    ;; basically (lsp-activate-on) but also checks for direnv
+                    :activation-fn (lambda (_file-name _mode)
+                                     (and
+                                      (-contains? '("nix") (lsp-buffer-language))
+                                      (dc/is-direnv-project)))
+                    :synchronize-sections '("devenv")
+                    :server-id 'devenv
+                    ;; lsp-mode selects highest priority where activation fn succeeds
+                    :priority 1)))
+
+;; devenv already handles this AFAIK
+;; 
+;; :initialized-fn (lambda (workspace)
+;;                   (with-lsp-workspace workspace
+;;                     (lsp--set-configuration
+;;                      (lsp-configuration-section "nixd"))))
 
 (def-project-mode! +df-nixos-mode
   :match "\\(?:/home/dc/\\.dotfiles/nixos/.*\\.nix\\)"
@@ -2571,21 +2601,7 @@ selection.)"
 (defconst dc/nixos-dotfiles-flake
   (expand-file-name ".dotfiles/nixos/flake.nix" (getenv "HOME")))
 
-(use-package! nix-mode
-  :defer t
-  :config
-  (setq lsp-nix-nixd-server-path "nixd"
-        ;; lsp-nix-nixd-formatting-command [ "nixfmt" ]
-        lsp-nix-nixd-nixpkgs-expr "import <nixpkgs> { }"
-        lsp-nix-nixd-home-manager-options-expr
-        "(builtins.getFlake \"/home/nb/nixos\").homeConfigurations.\"nb@mnd\".options"
-        lsp-nix-nixd-nixos-options-expr
-        (format
-         "(builtins.getFlake \"%s\").nixosConfigurations.mnd.options"
-         dc/nixos-dotfiles-flake)))
-
 ;;;;; Unix
-
 (use-package! elf-mode
   :commands elf-mode
   :magic ("ELF" . 'elf-mode))

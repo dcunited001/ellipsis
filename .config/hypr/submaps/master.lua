@@ -28,6 +28,8 @@ function dc.lo.master.bind_submap(opts)
 
     local masterSubmapOtherMsg = opts.name .. [[: not active on this workspace.]]
     local masterSubmapMsg = opts.name .. [[
+
+
 p	↑	swapprev
 n	↓	swapnext
 P	S-↑	rollprev
